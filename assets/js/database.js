@@ -57,7 +57,18 @@ window.IPHONFYDatabase = {
 
   async addAppointment(appointment) {
     if (this.isCloudEnabled) {
-      const { error } = await this.supabase.from('appointments').insert([appointment]);
+      const record = {
+        id: appointment.id,
+        name: appointment.name,
+        phone: appointment.phone,
+        model: appointment.model,
+        date: appointment.date,
+        time: appointment.time,
+        issue: appointment.issue,
+        status: appointment.status || 'Pending',
+        created_at: appointment.createdAt || new Date().toISOString()
+      };
+      const { error } = await this.supabase.from('appointments').insert([record]);
       if (error) throw error;
     }
     const appointments = JSON.parse(localStorage.getItem('iphonfy_appointments') || '[]');

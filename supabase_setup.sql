@@ -38,6 +38,14 @@ alter table public.products enable row level security;
 alter table public.appointments enable row level security;
 alter table public.settings enable row level security;
 
+drop policy if exists "Public can read products" on public.products;
+drop policy if exists "Anyone can submit appointments" on public.appointments;
+drop policy if exists "Public can read settings" on public.settings;
+drop policy if exists "Public can manage products" on public.products;
+drop policy if exists "Public can manage appointments" on public.appointments;
+drop policy if exists "Public can manage settings" on public.settings;
+drop policy if exists "Public can view IPHONFY images" on storage.objects;
+
 create policy "Public can read products"
   on public.products for select
   using (true);
@@ -91,12 +99,13 @@ create policy "Public can view IPHONFY images"
   on storage.objects for select
   using (bucket_id = 'iphonfy-images');
 
-create policy "Authenticated users can upload IPHONFY images"
+drop policy if exists "Authenticated users can upload IPHONFY images" on storage.objects;
+drop policy if exists "Authenticated users can delete IPHONFY images" on storage.objects;
+
+create policy "Browser admin can upload IPHONFY images"
   on storage.objects for insert
-  to authenticated
   with check (bucket_id = 'iphonfy-images');
 
-create policy "Authenticated users can delete IPHONFY images"
+create policy "Browser admin can delete IPHONFY images"
   on storage.objects for delete
-  to authenticated
   using (bucket_id = 'iphonfy-images');
