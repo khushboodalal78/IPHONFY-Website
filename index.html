@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IPHONFY — International & Pre-Owned iPhones, Gohana</title>
+  <meta name="description" content="IPHONFY Gohana: International and pre-owned iPhones, genuine accessories, transparent pricing and direct WhatsApp support." />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; background:#fff; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      background: #fff;
+      color: #1d1d1f;
+      padding-top: 72px; /* fixed navbar ki height */
+      text-rendering: optimizeLegibility;
+    }
+
+    /* polished navbar */
+    .site-navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      height: 72px; background: rgba(255,255,255,.92);
+      border-bottom: 1px solid rgba(0,0,0,.08);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    }
+    .nav-container {
+      max-width: 1180px; height: 100%; margin: 0 auto; padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 9px; color: #1d1d1f; text-decoration: none; font-size: 18px; font-weight: 800; letter-spacing: .03em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: #fff; background: #1d1d1f; font-family: Georgia, serif; font-size: 21px; font-style: italic; text-decoration: none; }
+    .nav-menu { display: flex; align-items: center; gap: 6px; }
+    .nav-link { position: relative; padding: 10px 13px; border-radius: 999px; color: #424245; text-decoration: none; font-size: 14px; font-weight: 600; transition: color .25s, background .25s, transform .25s; }
+    .nav-link:hover { color: #0071e3; background: #f5f5f7; transform: translateY(-1px); }
+    .nav-link::after { content: ""; position: absolute; left: 13px; right: 13px; bottom: 5px; height: 2px; border-radius: 999px; background: #0071e3; transform: scaleX(0); transition: transform .25s; }
+    .nav-link:hover::after { transform: scaleX(1); }
+    .contact-button { margin-left: 8px; padding: 11px 16px; border-radius: 999px; background: #1d1d1f; color: #fff; text-decoration: none; font-size: 14px; font-weight: 700; box-shadow: 0 8px 20px rgba(0,0,0,.12); transition: background .25s, transform .25s, box-shadow .25s; }
+    .contact-button span { display: inline-block; margin-left: 5px; transition: transform .25s; }
+    .contact-button:hover { background: #0071e3; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,113,227,.25); }
+    .contact-button:hover span { transform: translateX(3px); }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 0; border-radius: 50%; background: #f5f5f7; align-items: center; justify-content: center; flex-direction: column; gap: 5px; cursor: pointer; }
+    .menu-toggle span { width: 19px; height: 2px; border-radius: 2px; background: #1d1d1f; transition: transform .25s, opacity .25s; }
+    .menu-toggle.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .menu-toggle.is-open span:nth-child(2) { opacity: 0; }
+    .menu-toggle.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    @media (max-width: 820px) {
+      body { padding-top: 64px; }
+      .site-navbar { height: 64px; }
+      .nav-container { padding: 0 16px; }
+      .menu-toggle { display: flex; }
+      .nav-menu { position: absolute; top: 64px; left: 12px; right: 12px; display: grid; gap: 4px; padding: 10px; border: 1px solid rgba(0,0,0,.08); border-radius: 18px; background: rgba(255,255,255,.98); box-shadow: 0 18px 50px rgba(0,0,0,.12); opacity: 0; visibility: hidden; transform: translateY(-8px); transition: .25s; }
+      .nav-menu.is-open { opacity: 1; visibility: visible; transform: translateY(0); }
+      .nav-link { padding: 13px 14px; }
+      .nav-link::after { display: none; }
+      .contact-button { margin: 4px 0 0; text-align: center; }
+    }
+
+    /* navbar scrollbar chhupao */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* scroll and text effects */
+    .reveal { opacity: 0; transform: translateY(32px) scale(.98); filter: blur(6px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1), filter .9s ease; }
+    .reveal.in { opacity: 1; transform: none; filter: none; }
+    .reveal-left { opacity: 0; transform: translateX(-55px); transition: .9s cubic-bezier(.2,.7,.2,1); }
+    .reveal-right { opacity: 0; transform: translateX(55px); transition: .9s cubic-bezier(.2,.7,.2,1); }
+    .reveal-left.in, .reveal-right.in { opacity: 1; transform: none; }
+    .stagger.in > * { opacity: 1; transform: none; }
+    .stagger > * { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+    .stagger.in > *:nth-child(1) { transition-delay: .05s; }
+    .stagger.in > *:nth-child(2) { transition-delay: .15s; }
+    .stagger.in > *:nth-child(3) { transition-delay: .25s; }
+    .stagger.in > *:nth-child(4) { transition-delay: .35s; }
+    .text-shine { background: linear-gradient(105deg,#1d1d1f 35%,#2997ff 48%,#1d1d1f 61%); background-size: 250% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation: textShine 5s linear infinite; }
+    @keyframes textShine { 0% { background-position: 150% 0; } 100% { background-position: -150% 0; } }
+    .section-kicker { display:inline-flex; align-items:center; gap:8px; color:#0071e3; font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    .section-kicker::before { content:""; width:28px; height:2px; border-radius:99px; background:linear-gradient(90deg,#2997ff,#a259ff); }
+    .visual-card { position:relative; min-height:430px; overflow:hidden; border-radius:32px; background:linear-gradient(145deg,#111 0%,#3a3a3c 100%); box-shadow:0 30px 80px rgba(0,0,0,.16); }
+    .visual-card::after { content:""; position:absolute; inset:0; background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.12) 45%,transparent 70%); transform:translateX(-120%); transition:transform 1s ease; }
+    .visual-card:hover::after { transform:translateX(120%); }
+    .visual-phone { position:absolute; width:210px; height:370px; left:50%; bottom:-35px; transform:translateX(-50%) rotate(-6deg); border:8px solid #1d1d1f; border-radius:38px; background:linear-gradient(150deg,#72d4ff,#4645a8 48%,#f28cb4); box-shadow:-18px 22px 50px rgba(0,0,0,.38); transition:transform .8s cubic-bezier(.2,.7,.2,1); }
+    .visual-card:hover .visual-phone { transform:translateX(-50%) rotate(0) translateY(-12px) scale(1.03); }
+    .visual-phone::before { content:""; position:absolute; top:10px; left:50%; width:78px; height:18px; transform:translateX(-50%); border-radius:999px; background:#111; }
+    .stat-card { border:1px solid rgba(0,0,0,.06); background:rgba(255,255,255,.82); backdrop-filter:blur(12px); border-radius:24px; transition:transform .35s, box-shadow .35s, border-color .35s; }
+    .stat-card:hover { transform:translateY(-8px); box-shadow:0 18px 45px rgba(0,0,0,.09); border-color:rgba(41,151,255,.25); }
+    .category-card { transition:transform .45s cubic-bezier(.2,.7,.2,1), box-shadow .45s; }
+    .category-card:hover { transform:translateY(-10px); box-shadow:0 24px 60px rgba(0,0,0,.14); }
+    .category-card::after { content:""; position:absolute; width:260px; height:260px; right:-150px; bottom:-150px; border-radius:50%; background:rgba(255,255,255,.12); transition:transform .6s; }
+    .category-card:hover::after { transform:scale(1.35); }
+    .float-slow { animation:float 7s ease-in-out infinite; }
+    .count-up { font-variant-numeric:tabular-nums; }
+    .marquee-wrap { overflow:hidden; mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+    .marquee { width:max-content; display:flex; gap:16px; animation:marquee 24s linear infinite; }
+    .marquee:hover { animation-play-state:paused; }
+    @keyframes marquee { to { transform:translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal, .reveal-left, .reveal-right, .stagger > * { transition:none; opacity:1; transform:none; filter:none; }
+      .text-shine, .float-slow, .marquee { animation:none; }
+    }
+    .featured-card { min-height: 370px; }
+    @media (max-width: 639px) { .featured-card { max-width:320px; width:100%; margin-inline:auto; } }
+
+    html, body {
+      width: 100%; max-width: 100%; overflow-x: hidden;
+    }
+    body { position: relative; }
+    body, section, main, header, footer, nav {
+      max-width: 100vw;
+    }
+    img, video, canvas, svg { max-width: 100%; }
+    .marquee-wrap, .visual-card, .category-card, .featured-card, .stat-card {
+      max-width: 100%; overflow: hidden;
+    }
+    .hero-glow, section { overflow-x: clip; }
+    @media (max-width: 820px) {
+      .nav-container, .max-w-6xl, .max-w-5xl, .max-w-4xl, .max-w-3xl, .max-w-2xl {
+        width: 100%; max-width: 100%;
+      }
+      section { width: 100%; }
+      h1, h2, h3, p { overflow-wrap: anywhere; }
+      .grid { min-width: 0; }
+      .grid > * { min-width: 0; }
+      .visual-card { min-height: 360px; }
+      .visual-phone { max-width: calc(100% - 80px); }
+    }
+
+    /* hero iPhone interactive effect */
+    .hero-phone-stage {
+      position: relative; isolation: isolate;
+    }
+    .hero-phone-stage::before,
+    .hero-phone-stage::after {
+      content: ""; position: absolute; border-radius: 50%; pointer-events: none;
+      left: 50%; top: 52%; transform: translate(-50%, -50%);
+    }
+    .hero-phone-stage::before {
+      width: 390px; height: 390px; z-index: -2;
+      background: radial-gradient(circle, rgba(41,151,255,.23), rgba(162,89,255,.08) 45%, transparent 68%);
+      filter: blur(4px); animation: heroPulse 4s ease-in-out infinite;
+    }
+    .hero-phone-stage::after {
+      width: 330px; height: 330px; z-index: -1;
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 0 45px rgba(41,151,255,.12), inset 0 0 45px rgba(162,89,255,.06);
+      animation: heroOrbit 12s linear infinite;
+    }
+    .hero-phone-shell {
+      --rx: 0deg; --ry: 0deg;
+      transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+      transform-style: preserve-3d;
+      transition: transform .12s linear, box-shadow .5s ease;
+    }
+    .hero-phone-shell:hover {
+      box-shadow: 0 55px 110px -20px rgba(41,151,255,.60);
+    }
+    .hero-phone-screen {
+      transform-style: preserve-3d;
+    }
+    .hero-phone-screen::after {
+      content: ""; position: absolute; inset: -40%;
+      background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.22) 48%, transparent 58%);
+      transform: translateX(-55%) rotate(8deg); transition: transform .9s ease;
+    }
+    .hero-phone-shell:hover .hero-phone-screen::after {
+      transform: translateX(55%) rotate(8deg);
+    }
+    .hero-phone-shell .hero-phone-content { transform: translateZ(38px); }
+    .hero-phone-shell .hero-phone-notch { box-shadow: 0 4px 12px rgba(0,0,0,.45); }
+    @keyframes heroPulse { 0%,100% { transform:translate(-50%,-50%) scale(.92); opacity:.65 } 50% { transform:translate(-50%,-50%) scale(1.08); opacity:1 } }
+    @keyframes heroOrbit { to { transform:translate(-50%,-50%) rotate(360deg); } }
+    @media (max-width: 639px) {
+      .hero-phone-stage::before { width: 290px; height: 290px; }
+      .hero-phone-stage::after { width: 250px; height: 250px; }
+    }
+
+    /* electric hero background */
+    .hero-energy{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(circle at 20% 32%,rgba(41,151,255,.10),transparent 18%),radial-gradient(circle at 80% 68%,rgba(162,89,255,.08),transparent 20%)}
+    .hero-energy::before,.hero-energy::after{content:"";position:absolute;inset:-25%;opacity:.7;background-repeat:no-repeat;filter:drop-shadow(0 0 8px rgba(41,151,255,.42))}
+    .hero-energy::before{background-image:linear-gradient(118deg,transparent 48%,rgba(41,151,255,.9) 49%,rgba(41,151,255,.15) 50%,transparent 51%),linear-gradient(62deg,transparent 58%,rgba(162,89,255,.75) 59%,rgba(162,89,255,.12) 60%,transparent 61%),linear-gradient(165deg,transparent 42%,rgba(255,255,255,.42) 43%,rgba(41,151,255,.14) 44%,transparent 45%);background-size:920px 680px,760px 620px,980px 700px;background-position:-260px 80px,480px 220px,-180px 380px;animation:energyShiftOne 14s linear infinite}
+    .hero-energy::after{background-image:linear-gradient(28deg,transparent 56%,rgba(41,151,255,.52) 57%,rgba(255,255,255,.18) 58%,transparent 59%),linear-gradient(145deg,transparent 36%,rgba(162,89,255,.62) 37%,rgba(162,89,255,.12) 38%,transparent 39%);background-size:820px 620px,700px 580px;background-position:540px 30px,-200px 300px;animation:energyShiftTwo 18s linear infinite reverse}
+    .hero-energy-line{position:absolute;width:2px;height:120px;border-radius:999px;background:linear-gradient(transparent,#2997ff,transparent);box-shadow:0 0 12px #2997ff,0 0 28px rgba(41,151,255,.45);opacity:.35;transform:rotate(24deg);animation:energySpark 5s ease-in-out infinite}
+    .hero-energy-line:nth-child(1){left:12%;top:24%;animation-delay:-1s}.hero-energy-line:nth-child(2){right:16%;top:18%;height:170px;animation-delay:-3.2s;transform:rotate(-32deg)}.hero-energy-line:nth-child(3){left:24%;bottom:18%;height:90px;animation-delay:-4.1s}.hero-energy-line:nth-child(4){right:28%;bottom:14%;height:140px;animation-delay:-2.1s;transform:rotate(-18deg)}
+    .hero-content-layer{position:relative;z-index:3}
+    @keyframes energyShiftOne{0%{transform:translate3d(-3%,0,0) rotate(-2deg);opacity:.35}50%{transform:translate3d(5%,4%,0) rotate(2deg);opacity:.85}100%{transform:translate3d(-3%,0,0) rotate(-2deg);opacity:.35}}
+    @keyframes energyShiftTwo{0%{transform:translate3d(4%,-2%,0) rotate(1deg);opacity:.25}50%{transform:translate3d(-5%,5%,0) rotate(-3deg);opacity:.75}100%{transform:translate3d(4%,-2%,0) rotate(1deg);opacity:.25}}
+    @keyframes energySpark{0%,100%{opacity:.12}38%{opacity:.9}55%{opacity:.25}72%{opacity:.7}}
+    @media(max-width:639px){.hero-energy::before{background-size:620px 520px,540px 480px,660px 540px}.hero-energy::after{background-size:600px 480px,520px 440px}.hero-energy-line{height:80px}}
+    @media(prefers-reduced-motion:reduce){.hero-energy::before,.hero-energy::after,.hero-energy-line{animation:none}}
+
+    /* compact scroll badge */
+    .floating-scroll-badge{--badge-x:18px;--badge-y:0px;--ring-angle:0deg;position:fixed;left:0;bottom:22px;z-index:45;width:76px;height:76px;transform:translate3d(var(--badge-x),var(--badge-y),0);pointer-events:none;user-select:none;filter:drop-shadow(0 10px 22px rgba(0,113,227,.22));will-change:transform;transition:transform 1.1s cubic-bezier(.22,.61,.36,1)}
+    .floating-scroll-badge::before{content:"";position:absolute;inset:5px;border-radius:50%;background:rgba(5,5,8,.94);border:1.5px solid rgba(255,255,255,.34);box-shadow:inset 0 0 14px rgba(41,151,255,.12),0 8px 20px rgba(0,0,0,.20);backdrop-filter:blur(10px)}
+    .floating-scroll-badge-ring{position:absolute;inset:0;transform:rotate(var(--ring-angle));transition:transform 1.1s cubic-bezier(.22,.61,.36,1)}
+    .floating-scroll-badge-ring svg{width:100%;height:100%;overflow:visible}.floating-scroll-badge-ring text{fill:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:15px;font-weight:900;letter-spacing:2.5px;paint-order:stroke fill;stroke:#000;stroke-width:1px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.95))}
+    .floating-scroll-badge-logo{position:absolute;left:50%;top:50%;z-index:2;width:34px;height:34px;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#2997ff,#6447b8);color:#fff;font-family:Georgia,serif;font-size:20px;font-weight:800;font-style:italic;box-shadow:0 6px 18px rgba(41,151,255,.32)}
+    @media(max-width:639px){.floating-scroll-badge{width:64px;height:64px;bottom:16px}.floating-scroll-badge-logo{width:29px;height:29px;font-size:17px}.floating-scroll-badge-ring text{font-size:14px;letter-spacing:2px}}
+    @media(prefers-reduced-motion:reduce){.floating-scroll-badge,.floating-scroll-badge-ring{transition:none}}
+
+    /* battery appointment and AI help desk */
+    .battery-service{background:radial-gradient(circle at 15% 20%,rgba(41,151,255,.10),transparent 26%),#f5f5f7}.battery-visual{min-height:330px;position:relative;overflow:hidden;border-radius:28px;background:linear-gradient(145deg,#111318,#252a31)}.battery-visual::before{content:"";position:absolute;width:220px;height:220px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;border:2px solid rgba(41,151,255,.38);box-shadow:0 0 35px rgba(41,151,255,.16),inset 0 0 35px rgba(41,151,255,.10);animation:batteryPulse 3s ease-in-out infinite}.battery-visual::after{content:"";position:absolute;left:50%;top:50%;width:92px;height:150px;transform:translate(-50%,-50%) rotate(-5deg);border:5px solid #111;border-radius:19px;background:linear-gradient(150deg,#667787,#24282d);box-shadow:0 18px 40px rgba(0,0,0,.45)}@keyframes batteryPulse{50%{transform:translate(-50%,-50%) scale(1.08);border-color:rgba(52,199,89,.55)}}
+    .battery-form{border:1px solid rgba(0,0,0,.07);border-radius:28px;background:#fff}.battery-form input,.battery-form select{width:100%;border:1px solid #dedee4;border-radius:14px;background:#fff;padding:13px 14px;outline:none}.battery-form input:focus,.battery-form select:focus{border-color:#0071e3;box-shadow:0 0 0 4px rgba(0,113,227,.10)}
+    .ai-desk-button{position:fixed;right:20px;bottom:20px;z-index:70;width:58px;height:58px;border:0;border-radius:50%;background:linear-gradient(145deg,#2997ff,#7557bd);color:#fff;box-shadow:0 12px 35px rgba(41,151,255,.32);font-size:24px;cursor:pointer}.ai-desk-panel{position:fixed;right:20px;bottom:88px;z-index:69;width:min(360px,calc(100vw - 32px));height:480px;max-height:calc(100vh - 120px);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(0,0,0,.08);border-radius:24px;background:#fff;box-shadow:0 24px 80px rgba(0,0,0,.22);opacity:0;visibility:hidden;transform:translateY(12px) scale(.98);transition:.25s}.ai-desk-panel.is-open{opacity:1;visibility:visible;transform:none}.ai-desk-header{padding:16px 18px;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;justify-content:space-between}.ai-desk-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}.ai-message{max-width:85%;border-radius:15px;padding:10px 12px;font-size:13px;line-height:1.55}.ai-message.bot{align-self:flex-start;background:#f1f1f3}.ai-message.user{align-self:flex-end;background:#0071e3;color:#fff}.ai-desk-options{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}.ai-desk-options button{border:1px solid rgba(0,0,0,.08);border-radius:999px;background:#fff;padding:8px 10px;font-size:11px;font-weight:700}.ai-desk-input{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(0,0,0,.06)}.ai-desk-input input{flex:1;min-width:0;border:1px solid #dedee4;border-radius:999px;padding:11px 13px;outline:none}.ai-desk-input button{width:42px;height:42px;border:0;border-radius:50%;background:#1d1d1f;color:#fff}@media(max-width:639px){.ai-desk-button{right:14px;bottom:14px}.ai-desk-panel{right:16px;bottom:82px}.battery-visual{min-height:250px}}
+    ::selection { background:#2997ff; color:#fff; }
+    ::-webkit-scrollbar { width:8px; }
+    ::-webkit-scrollbar-track { background:#f5f5f7; }
+    ::-webkit-scrollbar-thumb { background:#c7c7cc; border-radius:999px; border:2px solid #f5f5f7; }
+    ::-webkit-scrollbar-thumb:hover { background:#0071e3; }
+    :focus-visible { outline:3px solid rgba(41,151,255,.45); outline-offset:3px; }
+    section { scroll-margin-top:72px; }
+    .text-neutral-500 { color:#6e6e73; }
+    .max-w-6xl, .max-w-5xl { scroll-snap-type:none; }
+  </style>
+</head>
+<body data-page="home">
+  <div class="floating-scroll-badge" data-floating-badge aria-label="IPHONFY scroll badge">
+    <div class="floating-scroll-badge-ring">
+      <svg viewBox="0 0 120 120" role="presentation">
+        <defs>
+          <path id="floatingRingPath" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0" />
+        </defs>
+        <text>
+          <textPath href="#floatingRingPath" startOffset="0%">IPHONFY • GOHANA • IPHONFY • GOHANA • </textPath>
+        </text>
+      </svg>
+    </div>
+    <div class="floating-scroll-badge-logo">i</div>
+  </div>
+  <div id="site-header"></div>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden bg-black text-white hero-glow">
+    <div class="hero-energy" aria-hidden="true"><div class="hero-energy-line"></div><div class="hero-energy-line"></div><div class="hero-energy-line"></div><div class="hero-energy-line"></div></div>
+    <div class="relative hero-content-layer max-w-6xl mx-auto px-5 pt-20 pb-24 text-center">
+      <p class="reveal text-[#2997ff] font-medium text-sm md:text-base">Gohana ki #1 iPhone Shop</p>
+      <h1 class="reveal mt-3 text-5xl md:text-7xl font-semibold tracking-tight leading-[1.05]">
+        <span class="grad-text">iPhone.</span><br class="md:hidden" /> <span class="grad-blue">Sahi daam par.</span>
+      </h1>
+      <p class="reveal mt-6 text-lg md:text-xl text-white/70 max-w-2xl mx-auto">Discover premium International and certified pre-owned iPhones, along with genuine accessories — all in one place.</p>
+      <div class="reveal mt-8 flex flex-wrap justify-center gap-3">
+        <a href="international-iphones.html" class="bg-[#0071e3] hover:bg-[#0077ed] px-6 py-3 rounded-full font-medium transition">International iPhones </a>
+        <a href="old-iphones.html" class="border border-white/30 hover:bg-white/10 px-6 py-3 rounded-full font-medium transition">Old iPhones </a>
+      </div>
+      <!-- stylised phone -->
+      <div class="reveal hero-phone-stage mt-16 flex justify-center">
+        <div class="float relative">
+          <div class="hero-phone-shell relative w-56 md:w-64 aspect-[9/19] rounded-[2.8rem] p-2 bg-gradient-to-b from-neutral-500 to-neutral-900 shadow-[0_40px_100px_-20px_rgba(41,151,255,.45)]">
+            <div class="hero-phone-screen w-full h-full rounded-[2.3rem] bg-gradient-to-br from-[#0a2540] via-[#1b1464] to-[#6a1b9a] relative overflow-hidden">
+              <div class="hero-phone-notch absolute top-3 left-1/2 -translate-x-1/2 w-20 h-5 bg-black rounded-full"></div>
+              <div class="hero-phone-content absolute inset-0 flex flex-col items-center justify-center text-center px-4">
+                <div class="grid h-16 w-16 place-items-center rounded-full border border-white/20 bg-black/45 text-4xl font-black italic text-white shadow-[0_12px_35px_rgba(0,0,0,.35)]">i</div>
+                <div class="mt-4 text-[11px] font-bold uppercase tracking-[.28em] text-white/55">WELCOME TO</div>
+                <div class="mt-2 text-2xl font-semibold tracking-[0.16em] text-white">IPHONFY</div>
+                <div class="mt-3 h-px w-16 bg-gradient-to-r from-transparent via-white/50 to-transparent"></div>
+                <div class="mt-3 text-[9px] font-medium uppercase tracking-[.18em] text-white/55">Gohana</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section id="collections" class="bg-[#f5f5f7] py-20">
+    <div class="max-w-6xl mx-auto px-5">
+      <h2 class="reveal text-3xl md:text-5xl font-semibold tracking-tight text-center">Explore Our Collections</h2>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 stagger">
+        <a href="international-iphones.html" class="category-card reveal group relative overflow-hidden rounded-3xl bg-black text-white p-8 min-h-[320px] flex flex-col justify-between">
+          <div>
+            <p class="text-sm text-[#2997ff]">Brand New</p>
+            <h3 class="mt-1 text-3xl font-semibold">International iPhones</h3>
+            <p class="mt-2 text-white/60 text-sm">Sealed box, full Apple warranty.</p>
+          </div>
+          <span class="text-[#2997ff] group-hover:translate-x-1 transition">Shop karo &rarr;</span>
+        </a>
+        <a href="old-iphones.html" class="category-card reveal group relative overflow-hidden rounded-3xl bg-white p-8 min-h-[320px] flex flex-col justify-between border border-black/5">
+          <div>
+            <p class="text-sm text-[#0071e3]">Certified Pre-Owned</p>
+            <h3 class="mt-1 text-3xl font-semibold">Old iPhones</h3>
+            <p class="mt-2 text-neutral-500 text-sm">Checked, tested, battery health ke saath.</p>
+          </div>
+          <span class="text-[#0071e3] group-hover:translate-x-1 transition">Shop karo &rarr;</span>
+        </a>
+        <a href="accessories.html" class="category-card reveal group relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2997ff] to-[#6a1b9a] text-white p-8 min-h-[320px] flex flex-col justify-between">
+          <div>
+            <p class="text-sm text-white/80">Essentials</p>
+            <h3 class="mt-1 text-3xl font-semibold">Accessories</h3>
+            <p class="mt-2 text-white/80 text-sm">Chargers, cases, glass, earbuds aur bahut kuch.</p>
+          </div>
+          <span class="group-hover:translate-x-1 transition">Shop karo &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section id="featured" class="py-20">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="reveal flex items-end justify-between gap-4">
+        <h2 class="text-3xl md:text-5xl font-semibold tracking-tight">Featured Devices</h2>
+        <a href="international-iphones.html" class="text-[#0071e3] hover:underline text-sm md:text-base">View all &rarr;</a>
+      </div>
+      <div id="featured-grid" class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 stagger"></div>
+    </div>
+  </section>
+
+  <!-- SELL YOUR IPHONE -->
+  <section id="sell" class="bg-black text-white py-20">
+    <div class="max-w-5xl mx-auto px-5 grid gap-10 md:grid-cols-2 items-center">
+      <div class="reveal">
+        <p class="text-[#2997ff] text-sm font-medium">Sell / Exchange</p>
+        <h2 class="mt-2 text-3xl md:text-5xl font-semibold tracking-tight">Sell or Exchange Your iPhone</h2>
+        <p class="mt-4 text-white/70">Model aur condition batao, hum WhatsApp par best price batayenge. Cash ya exchange — dono options.</p>
+      </div>
+      <form id="sell-form" class="reveal bg-white/5 border border-white/10 rounded-3xl p-6 grid gap-3">
+        <input required name="model" class="field !bg-white/10 !text-white placeholder-white/40" placeholder="Model (e.g. iPhone 13)" />
+        <div class="grid grid-cols-2 gap-3">
+          <select name="storage" class="field !bg-white/10 !text-white">
+            <option class="text-black">64GB</option><option class="text-black">128GB</option><option class="text-black">256GB</option><option class="text-black">512GB</option><option class="text-black">1TB</option>
+          </select>
+          <select name="condition" class="field !bg-white/10 !text-white">
+            <option class="text-black">Like New</option><option class="text-black">Good</option><option class="text-black">Fair</option><option class="text-black">Screen/Body damage</option>
+          </select>
+        </div>
+        <input name="battery" class="field !bg-white/10 !text-white placeholder-white/40" placeholder="Battery health % (optional)" />
+        <button class="bg-[#0071e3] hover:bg-[#0077ed] rounded-full py-3 font-medium transition">WhatsApp par quote lo</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- WHY US TEASER -->
+  <section id="why-us" class="py-20">
+    <div class="max-w-6xl mx-auto px-5">
+      <h2 class="reveal text-3xl md:text-5xl font-semibold tracking-tight text-center">Why Customers Choose IPHONFY</h2>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="reveal rounded-3xl bg-[#f5f5f7] p-6"><div class="text-3xl">✅</div><h3 class="mt-3 font-semibold">Genuine Products</h3><p class="mt-1 text-sm text-neutral-500">Sirf original iPhones aur quality accessories.</p></div>
+        <div class="reveal rounded-3xl bg-[#f5f5f7] p-6"><div class="text-3xl">💰</div><h3 class="mt-3 font-semibold">Best Price</h3><p class="mt-1 text-sm text-neutral-500">Local market mein sabse fair rates.</p></div>
+        <div class="reveal rounded-3xl bg-[#f5f5f7] p-6"><div class="text-3xl">🔍</div><h3 class="mt-3 font-semibold">Checked & Tested</h3><p class="mt-1 text-sm text-neutral-500">Har old iPhone ki poori jaanch.</p></div>
+        <div class="reveal rounded-3xl bg-[#f5f5f7] p-6"><div class="text-3xl">💬</div><h3 class="mt-3 font-semibold">WhatsApp Support</h3><p class="mt-1 text-sm text-neutral-500">Seedha baat, koi jhanjhat nahi.</p></div>
+      </div>
+      <div class="reveal mt-10 text-center"><a href="why-us.html" class="text-[#0071e3] hover:underline">Explore our promise &rarr;</a></div>
+    </div>
+  </section>
+
+  <!-- WHY IPHONFY STORY -->
+  <section class="py-24 bg-white overflow-hidden">
+    <div class="max-w-6xl mx-auto px-5 grid items-center gap-12 md:grid-cols-2">
+      <div class="reveal-left visual-card">
+        <div class="absolute left-7 top-7 z-10 text-white">
+          <p class="text-sm text-white/60">Premium Collection</p>
+          <p class="mt-1 text-2xl font-semibold">Choose confidently.</p>
+        </div>
+        <div class="visual-phone"></div>
+      </div>
+      <div class="reveal-right">
+        <span class="section-kicker">Built on Trust</span>
+        <h2 class="text-shine mt-4 text-4xl md:text-6xl font-semibold tracking-tight leading-tight">Every iPhone. Clearly Verified.</h2>
+        <p class="mt-6 text-lg leading-8 text-neutral-500">Har device ko quality, display, camera, battery aur condition ke basis par thoroughly check kiya jaata hai. Pehle transparent detail, phir sahi deal.</p>
+        <div class="mt-8 grid grid-cols-3 gap-3 stagger">
+          <div class="stat-card p-4 text-center"><strong class="count-up block text-2xl text-[#0071e3]">100%</strong><span class="mt-1 block text-xs text-neutral-500">Checked</span></div>
+          <div class="stat-card p-4 text-center"><strong class="count-up block text-2xl text-[#0071e3]">Best</strong><span class="mt-1 block text-xs text-neutral-500">Price</span></div>
+          <div class="stat-card p-4 text-center"><strong class="count-up block text-2xl text-[#0071e3]">Direct</strong><span class="mt-1 block text-xs text-neutral-500">Support</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST PROCESS -->
+  <section class="py-24 bg-[#f5f5f7]">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="reveal text-center">
+        <span class="section-kicker justify-center">How It Works</span>
+        <h2 class="text-shine mt-4 text-3xl md:text-5xl font-semibold tracking-tight">Your iPhone in Three Simple Steps</h2>
+      </div>
+      <div class="mt-12 grid gap-5 md:grid-cols-3 stagger">
+        <article class="stat-card reveal p-7">
+          <span class="grid h-12 w-12 place-items-center rounded-full bg-[#0071e3] text-lg font-bold text-white">01</span>
+          <h3 class="mt-6 text-2xl font-semibold">Choose</h3>
+          <p class="mt-3 leading-7 text-neutral-500">International iPhones, pre-owned devices ya accessories — model aur budget ke hisaab se option dekho.</p>
+        </article>
+        <article class="stat-card reveal p-7">
+          <span class="grid h-12 w-12 place-items-center rounded-full bg-black text-lg font-bold text-white">02</span>
+          <h3 class="mt-6 text-2xl font-semibold">WhatsApp</h3>
+          <p class="mt-3 leading-7 text-neutral-500">Available stock, photos, condition aur exact price direct WhatsApp par lo.</p>
+        </article>
+        <article class="stat-card reveal p-7">
+          <span class="grid h-12 w-12 place-items-center rounded-full bg-gradient-to-br from-[#2997ff] to-[#a259ff] text-lg font-bold text-white">03</span>
+          <h3 class="mt-6 text-2xl font-semibold">Visit & Take</h3>
+          <p class="mt-3 leading-7 text-neutral-500">Shop par check karo, confidence se buy karo aur saath mein support pao.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR SEARCHES -->
+  <section class="py-16 overflow-hidden bg-black text-white">
+    <div class="marquee-wrap reveal">
+      <div class="marquee">
+        <div class="flex items-center gap-16 px-4 text-xl font-semibold md:text-3xl"><span>iPhone 16</span><span class="text-[#2997ff]">◆</span><span>iPhone 15</span><span class="text-[#2997ff]">◆</span><span>Pre-Owned</span><span class="text-[#2997ff]">◆</span><span>Exchange</span><span class="text-[#2997ff]">◆</span><span>Accessories</span><span class="text-[#2997ff]">◆</span><span>iPhone 16</span><span class="text-[#2997ff]">◆</span><span>iPhone 15</span><span class="text-[#2997ff]">◆</span><span>Pre-Owned</span><span class="text-[#2997ff]">◆</span><span>Exchange</span><span class="text-[#2997ff]">◆</span><span>Accessories</span><span class="text-[#2997ff]">◆</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER PROMISE -->
+  <section class="py-24">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="reveal flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div>
+          <span class="section-kicker">Our Customer Promise</span>
+          <h2 class="text-shine mt-4 text-4xl md:text-5xl font-semibold tracking-tight">Transparent. Reliable. Hassle-Free.</h2>
+        </div>
+        <p class="max-w-lg text-neutral-500">Clear condition, transparent pricing aur friendly after-sales support — every customer ke liye same standard.</p>
+      </div>
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 stagger">
+        <article class="reveal rounded-[28px] border border-black/5 bg-[#f5f5f7] p-8 transition duration-500 hover:-translate-y-2 hover:shadow-xl">
+          <div class="text-4xl">📱</div><h3 class="mt-5 text-2xl font-semibold">Full Device Check</h3><p class="mt-3 leading-7 text-neutral-500">Display, touch, cameras, speakers, microphone, Face ID aur battery condition par focused inspection.</p>
+        </article>
+        <article class="reveal rounded-[28px] border border-black/5 bg-[#f5f5f7] p-8 transition duration-500 hover:-translate-y-2 hover:shadow-xl">
+          <div class="text-4xl">🤝</div><h3 class="mt-5 text-2xl font-semibold">Fair Exchange</h3><p class="mt-3 leading-7 text-neutral-500">Old device ki actual condition ke basis par honest valuation aur hassle-free exchange.</p>
+        </article>
+        <article class="reveal rounded-[28px] border border-black/5 bg-[#f5f5f7] p-8 transition duration-500 hover:-translate-y-2 hover:shadow-xl">
+          <div class="text-4xl">🛡️</div><h3 class="mt-5 text-2xl font-semibold">Realistic Warranty</h3><p class="mt-3 leading-7 text-neutral-500">Product ke type aur condition ke hisaab se clear warranty terms — no hidden confusion.</p>
+        </article>
+        <article class="reveal rounded-[28px] border border-black/5 bg-[#f5f5f7] p-8 transition duration-500 hover:-translate-y-2 hover:shadow-xl">
+          <div class="text-4xl">💬</div><h3 class="mt-5 text-2xl font-semibold">Easy Communication</h3><p class="mt-3 leading-7 text-neutral-500">Call ya WhatsApp — questions, availability aur delivery sab seedhi baat mein.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT CTA -->
+  <section id="contact" class="relative overflow-hidden bg-[#f5f5f7] py-24 text-center">
+    <div class="absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#2997ff]/10 blur-3xl"></div>
+    <div class="reveal relative max-w-3xl mx-auto px-5">
+      <span class="section-kicker justify-center">Visit IPHONFY</span>
+      <h2 class="text-shine mt-5 text-4xl md:text-6xl font-semibold tracking-tight">Visit the Store or Connect with Us</h2>
+      <p class="mt-5 text-lg text-neutral-500">Valmiki Chowk, near Bajaj Palace, Gohana</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3"><a href="contact.html" class="inline-block rounded-full bg-black px-7 py-3.5 font-medium text-white transition hover:-translate-y-1 hover:bg-[#0071e3]">Contact Us</a><a href="https://wa.me/?text=Hi%20IPHONFY" target="_blank" rel="noopener" class="inline-block rounded-full border border-black/10 bg-white px-7 py-3.5 font-medium text-[#1d1d1f] transition hover:-translate-y-1 hover:border-[#25D366]">WhatsApp</a></div>
+    </div>
+  </section>
+
+  <!-- BATTERY REPLACEMENT APPOINTMENT -->
+  <section id="battery-service" class="battery-service py-20">
+    <div class="max-w-6xl mx-auto px-5 grid gap-8 lg:grid-cols-[.85fr_1.15fr] items-stretch">
+      <div class="reveal battery-visual">
+        <div class="absolute left-7 top-7 z-10 text-white"><p class="text-xs font-bold uppercase tracking-[.16em] text-[#2997ff]">Service Appointment</p><h2 class="mt-2 text-3xl font-semibold">Battery Replacement</h2></div>
+        <div class="absolute bottom-7 left-7 z-10 rounded-full border border-white/10 bg-black/40 px-4 py-2 text-xs font-bold text-white backdrop-blur-lg">Fast · Safe · Professional</div>
+      </div>
+      <form id="battery-form" class="battery-form reveal p-6 md:p-8">
+        <p class="text-xs font-bold uppercase tracking-[.16em] text-[#0071e3]">Book a slot</p>
+        <h2 class="mt-2 text-3xl font-semibold">Battery replacement appointment</h2>
+        <p class="mt-3 text-sm leading-6 text-neutral-500">Details bhejo aur preferred date choose karo. Hum WhatsApp par confirmation update karenge.</p>
+        <div class="mt-6 grid gap-3 sm:grid-cols-2">
+          <input required name="name" placeholder="Your name" />
+          <input required name="phone" inputmode="tel" placeholder="Phone number" />
+          <select name="model" required><option value="">Select iPhone model</option><option>iPhone 17</option><option>iPhone 16</option><option>iPhone 15</option><option>iPhone 14</option><option>iPhone 13</option><option>iPhone 12</option><option>iPhone 11 / XR / XS / SE</option><option>Other model</option></select>
+          <input required id="appointment-date" name="date" type="date" />
+          <select name="time" required class="sm:col-span-2"><option value="">Preferred time</option><option>10:00 AM - 12:00 PM</option><option>12:00 PM - 2:00 PM</option><option>2:00 PM - 5:00 PM</option><option>5:00 PM - 7:00 PM</option></select>
+          <textarea name="issue" class="sm:col-span-2 min-h-24 resize-y rounded-[14px] border border-[#dedee4] px-4 py-3 outline-none" placeholder="Battery issue or other details (optional)"></textarea>
+        </div>
+        <button class="mt-5 w-full rounded-full bg-[#1d1d1f] px-6 py-3.5 font-bold text-white transition hover:-translate-y-1 hover:bg-[#0071e3]">Request Appointment</button>
+      </form>
+    </div>
+  </section>
+
+  <button id="ai-desk-button" class="ai-desk-button" type="button" aria-label="Open IPHONFY Help Desk" aria-expanded="false">✦</button>
+  <aside id="ai-desk-panel" class="ai-desk-panel" aria-label="IPHONFY AI Help Desk">
+    <div class="ai-desk-header"><div><p class="text-xs font-bold text-[#0071e3]">IPHONFY</p><h2 class="mt-0.5 font-semibold">AI Help Desk</h2></div><button id="ai-desk-close" type="button" class="grid h-9 w-9 place-items-center rounded-full bg-[#f5f5f7]" aria-label="Close help desk">×</button></div>
+    <div id="ai-desk-messages" class="ai-desk-messages"><div class="ai-message bot">Hello! I’m IPHONFY’s help desk. Aap iPhone availability, battery replacement, old iPhone ya accessories ke liye help le sakte hain.</div></div>
+    <div class="ai-desk-options"><button type="button" data-question="battery">Battery replacement</button><button type="button" data-question="stock">Check stock</button><button type="button" data-question="exchange">Sell / exchange</button><button type="button" data-question="location">Store location</button></div>
+    <form id="ai-desk-form" class="ai-desk-input"><input id="ai-desk-input" autocomplete="off" placeholder="Ask about iPhones..." aria-label="Ask IPHONFY help desk" /><button type="submit" aria-label="Send message">→</button></form>
+  </aside>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
