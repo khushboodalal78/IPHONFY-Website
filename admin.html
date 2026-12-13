@@ -109,7 +109,15 @@
     </main>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="assets/js/database.js"></script>
   <script>
+    IPHONFYDatabase.init().then(async () => {
+      const cloudProducts = await IPHONFYDatabase.getProducts();
+      if (cloudProducts.length) localStorage.setItem('iphonfy_products', JSON.stringify(cloudProducts));
+      if (sessionStorage.getItem('iphonfy_admin_session') === '1') renderTable();
+    });
     const STORAGE_KEY = 'iphonfy_products';
     const PASSWORD_KEY = 'iphonfy_admin_password';
     const GOOGLE_REVIEW_KEY='iphonfy_google_review_url';
@@ -150,7 +158,12 @@
       const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || defaultProducts;
       return stored.map((product) => ({...product, battery: product.battery || '', images: Array.isArray(product.images) ? product.images.slice(0,5) : []}));
     };
-    const saveProducts = (products) => localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+    const saveProducts = async (products) => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+      if (window.IPHONFYDatabase?.isCloudEnabled) {
+        await IPHONFYDatabase.saveProducts(products);
+      }
+    };
 
     const loginScreen = document.querySelector('#login-screen');
     const app = document.querySelector('#admin-app');
@@ -240,50 +253,37 @@
         products.unshift(product);
       }
       try {
-        saveProducts(products);
+        await saveProducts(products);
         resetForm();
         renderTable();
       } catch (error) {
-        alert('Images are too large. Please use smaller/compressed images.');
+        alert('Could not save to cloud or image size is too large.');
       }
     });
 
-    table.addEventListener('click',(event)=>{ const edit=event.target.closest('[data-edit]'); const del=event.target.closest('[data-delete]'); if(edit){const p=getProducts().find(item=>item.id===edit.dataset.edit);if(!p)return; document.querySelector('#product-id').value=p.id;document.querySelector('#form-title').textContent='Edit Product';document.querySelector('#name').value=p.name;document.querySelector('#model').value=p.model;document.querySelector('#storage').value=p.storage;document.querySelector('#price').value=p.price==='₹—'?'':p.price;document.querySelector('#category').value=p.category;document.querySelector('#status').value=p.status;document.querySelector('#color').value=p.color;document.querySelector('#variant').value=p.variant||'';document.querySelector('#battery').value=p.battery||'';window.scrollTo({top:0,behavior:'smooth'});} if(del){if(confirm('Delete this product?')){saveProducts(getProducts().filter(p=>p.id!==del.dataset.delete));renderTable();}} });
+    table.addEventListener('click',async (event)=>{ const edit=event.target.closest('[data-edit]'); const del=event.target.closest('[data-delete]'); if(edit){const p=getProducts().find(item=>item.id===edit.dataset.edit);if(!p)return; document.querySelector('#product-id').value=p.id;document.querySelector('#form-title').textContent='Edit Product';document.querySelector('#name').value=p.name;document.querySelector('#model').value=p.model;document.querySelector('#storage').value=p.storage;document.querySelector('#price').value=p.price==='₹—'?'':p.price;document.querySelector('#category').value=p.category;document.querySelector('#status').value=p.status;document.querySelector('#color').value=p.color;document.querySelector('#variant').value=p.variant||'';document.querySelector('#battery').value=p.battery||'';window.scrollTo({top:0,behavior:'smooth'});} if(del){if(confirm('Delete this product?')){const remaining=getProducts().filter(p=>p.id!==del.dataset.delete);await saveProducts(remaining);if(window.IPHONFYDatabase?.isCloudEnabled)await IPHONFYDatabase.deleteProduct(del.dataset.delete);renderTable();}} });
     document.querySelector('#cancel-edit').addEventListener('click',resetForm);
-    document.querySelector('#reset-products').addEventListener('click',()=>{if(confirm('Restore demo products?')){saveProducts(defaultProducts);renderTable();}});
+    document.querySelector('#reset-products').addEventListener('click',async()=>{if(confirm('Restore demo products?')){await saveProducts(defaultProducts);renderTable();}});
 
-    if(sessionStorage.getItem('iphonfy_admin_session')==='1')renderTable();
-
-    document.querySelector('#change-password-btn').addEventListener('click', () => {
-      const newPassword = prompt('Enter new admin password (minimum 6 characters):');
-      if (!newPassword) return;
-      if (newPassword.length < 6) { alert('Password must be at least 6 characters.'); return; }
-      localStorage.setItem(PASSWORD_KEY, newPassword);
-      alert('Admin password updated.');
-    });
-
-    function renderAppointments(){
-      const appointments=JSON.parse(localStorage.getItem('iphonfy_appointments')||'[]');
+    async function renderAppointments(){
+      let appointments=[];
+      if(window.IPHONFYDatabase?.isCloudEnabled){appointments=await IPHONFYDatabase.getAppointments();}
+      else{appointments=JSON.parse(localStorage.getItem('iphonfy_appointments')||'[]');}
       document.querySelector('#appointment-count').textContent=appointments.length;
       const list=document.querySelector('#appointment-list');
       if(!appointments.length){list.innerHTML='<p class="rounded-2xl bg-[#f5f5f7] p-5 text-center text-sm text-neutral-500">No battery appointments yet.</p>';return;}
       list.innerHTML=appointments.map((a)=>`<article class="rounded-2xl border border-black/5 p-4"><div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between"><div><h3 class="font-bold">${a.name}</h3><p class="mt-1 text-sm text-neutral-500">${a.model} · ${a.phone}</p><p class="mt-2 text-sm"><strong>${a.date}</strong> · ${a.time}</p><p class="mt-1 text-sm text-neutral-500">${a.issue}</p></div><select data-appointment-status="${a.id}" class="field !w-auto"><option ${a.status==='Pending'?'selected':''}>Pending</option><option ${a.status==='Confirmed'?'selected':''}>Confirmed</option><option ${a.status==='Completed'?'selected':''}>Completed</option><option ${a.status==='Cancelled'?'selected':''}>Cancelled</option></select></div></article>`).join('');
     }
 
-    document.querySelector('#login-form').addEventListener('change', () => {});
-
-    document.querySelector('#appointment-list').addEventListener('change', (event) => {
+    document.querySelector('#appointment-list').addEventListener('change',async (event)=>{
       const select=event.target.closest('[data-appointment-status]');
       if(!select)return;
+      if(window.IPHONFYDatabase?.isCloudEnabled){await IPHONFYDatabase.updateAppointmentStatus(select.dataset.appointmentStatus,select.value);}
       const appointments=JSON.parse(localStorage.getItem('iphonfy_appointments')||'[]');
       const appointment=appointments.find((item)=>item.id===select.dataset.appointmentStatus);
-      if(appointment){appointment.status=select.value;localStorage.setItem('iphonfy_appointments',JSON.stringify(appointments));renderAppointments();}
+      if(appointment){appointment.status=select.value;localStorage.setItem('iphonfy_appointments',JSON.stringify(appointments));}
+      renderAppointments();
     });
-
-    const googleReviewInput=document.querySelector('#google-review-url');
-    const googleSettingsForm=document.querySelector('#google-settings-form');
-    googleReviewInput.value=localStorage.getItem(GOOGLE_REVIEW_KEY)||'';
-    googleSettingsForm.addEventListener('submit',(event)=>{event.preventDefault();const url=googleReviewInput.value.trim();if(!url)return;localStorage.setItem(GOOGLE_REVIEW_KEY,url);alert('Google review link saved.');});
 
     renderAppointments();
   </script>

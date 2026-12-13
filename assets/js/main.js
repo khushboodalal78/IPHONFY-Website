@@ -1,4 +1,10 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+  if (window.IPHONFYDatabase) {
+    await IPHONFYDatabase.init();
+    const cloudProducts = await IPHONFYDatabase.getProducts();
+    if (cloudProducts.length) localStorage.setItem('iphonfy_products', JSON.stringify(cloudProducts));
+  }
+
   const header = document.querySelector('#site-header');
   const footer = document.querySelector('#site-footer');
 
@@ -269,6 +275,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const appointments = JSON.parse(localStorage.getItem('iphonfy_appointments') || '[]');
       appointments.unshift(appointment);
       localStorage.setItem('iphonfy_appointments', JSON.stringify(appointments));
+      if (window.IPHONFYDatabase?.isCloudEnabled) {
+        IPHONFYDatabase.addAppointment(appointment).catch(() => {});
+      }
       const message = `Hi IPHONFY, I want a battery replacement appointment.\nName: ${appointment.name}\nPhone: ${appointment.phone}\nModel: ${appointment.model}\nPreferred Date: ${appointment.date}\nPreferred Time: ${appointment.time}\nIssue: ${appointment.issue}`;
       window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank', 'noopener');
       batteryForm.reset();
@@ -429,5 +438,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (googleReviewLink) {
     const configuredUrl = localStorage.getItem('iphonfy_google_review_url');
     if (configuredUrl) googleReviewLink.href = configuredUrl;
+    if (window.IPHONFYDatabase?.isCloudEnabled) {
+      IPHONFYDatabase.getSetting('google_review_url').then((url) => {
+        if (url) googleReviewLink.href = url;
+      });
+    }
   }
 });
