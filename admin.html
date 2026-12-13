@@ -99,12 +99,20 @@
           <div id="appointment-list" class="grid gap-3 p-5"></div>
         </div>
       </div>
+
+      <div class="mt-8 card p-5">
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div class="max-w-xl"><p class="text-xs font-bold uppercase tracking-widest text-[#0071e3]">Google Business</p><h2 class="mt-1 text-xl font-semibold">Google Review Link</h2><p class="mt-2 text-sm text-neutral-500">Paste exact Google review/profile URL for the Review on Google button.</p></div>
+          <form id="google-settings-form" class="flex w-full gap-2 md:max-w-xl"><input id="google-review-url" class="field" type="url" placeholder="https://g.page/r/your-business/review" /><button class="shrink-0 rounded-full bg-[#1d1d1f] px-5 py-3 text-sm font-bold text-white">Save</button></form>
+        </div>
+      </div>
     </main>
   </div>
 
   <script>
     const STORAGE_KEY = 'iphonfy_products';
     const PASSWORD_KEY = 'iphonfy_admin_password';
+    const GOOGLE_REVIEW_KEY='iphonfy_google_review_url';
     const defaultPassword = 'iphonfy2026';
     const defaultProducts = [
       {id:'17pm',name:'iPhone 17 Pro Max',model:'17',storage:'256GB',price:'₹—',category:'International',status:'In Stock',variant:'Pro Max',color:'#4d5964'},
@@ -271,6 +279,11 @@
       const appointment=appointments.find((item)=>item.id===select.dataset.appointmentStatus);
       if(appointment){appointment.status=select.value;localStorage.setItem('iphonfy_appointments',JSON.stringify(appointments));renderAppointments();}
     });
+
+    const googleReviewInput=document.querySelector('#google-review-url');
+    const googleSettingsForm=document.querySelector('#google-settings-form');
+    googleReviewInput.value=localStorage.getItem(GOOGLE_REVIEW_KEY)||'';
+    googleSettingsForm.addEventListener('submit',(event)=>{event.preventDefault();const url=googleReviewInput.value.trim();if(!url)return;localStorage.setItem(GOOGLE_REVIEW_KEY,url);alert('Google review link saved.');});
 
     renderAppointments();
   </script>

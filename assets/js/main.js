@@ -424,4 +424,10 @@ document.addEventListener('DOMContentLoaded', () => {
       hero.insertAdjacentElement('afterend', marquee);
     }
   }
+
+  const googleReviewLink = document.querySelector('#google-review-link');
+  if (googleReviewLink) {
+    const configuredUrl = localStorage.getItem('iphonfy_google_review_url');
+    if (configuredUrl) googleReviewLink.href = configuredUrl;
+  }
 });
