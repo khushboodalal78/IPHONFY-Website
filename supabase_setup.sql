@@ -34,6 +34,11 @@ create table if not exists public.settings (
   updated_at timestamptz not null default now()
 );
 
+grant usage on schema public to anon, authenticated;
+grant all on table public.products to anon, authenticated;
+grant all on table public.appointments to anon, authenticated;
+grant all on table public.settings to anon, authenticated;
+
 alter table public.products enable row level security;
 alter table public.appointments enable row level security;
 alter table public.settings enable row level security;
@@ -109,3 +114,5 @@ create policy "Browser admin can upload IPHONFY images"
 create policy "Browser admin can delete IPHONFY images"
   on storage.objects for delete
   using (bucket_id = 'iphonfy-images');
+
+notify pgrst, 'reload schema';

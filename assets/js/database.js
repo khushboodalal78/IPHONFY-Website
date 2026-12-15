@@ -29,9 +29,22 @@ window.IPHONFYDatabase = {
 
   async saveProducts(products) {
     if (this.isCloudEnabled) {
+      const records = products.map((product) => ({
+        id: product.id,
+        name: product.name,
+        model: product.model,
+        storage: product.storage,
+        price: product.price,
+        category: product.category,
+        status: product.status,
+        battery: product.battery,
+        variant: product.variant,
+        color: product.color,
+        images: product.images || []
+      }));
       const { error } = await this.supabase
         .from('products')
-        .upsert(products, { onConflict: 'id' });
+        .upsert(records, { onConflict: 'id' });
       if (error) throw error;
     }
     localStorage.setItem('iphonfy_products', JSON.stringify(products));
